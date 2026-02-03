@@ -1,0 +1,65 @@
+---
+interface Props {
+  remainingCount: number;
+}
+
+const { remainingCount } = Astro.props;
+---
+
+<div class="load-more-container">
+  <button class="load-more-btn" id="loadMoreBtn">
+    <span>Show More Projects</span>
+    <span class="remaining-count">({remainingCount})</span>
+  </button>
+</div>
+
+<script>
+  const btn = document.getElementById('loadMoreBtn') as HTMLButtonElement;
+  const container = btn?.closest('.load-more-container') as HTMLElement;
+  
+  btn?.addEventListener('click', () => {
+    const hiddenItems = document.querySelectorAll('.gallery-item.hidden');
+    
+    hiddenItems.forEach((item) => {
+      item.classList.remove('hidden');
+      item.classList.add('fade-in');
+    });
+    
+    if (container) {
+      container.style.display = 'none';
+    }
+  });
+</script>
+
+<style>
+  .load-more-container {
+    text-align: center;
+    margin-top: 3rem;
+    padding-top: 2rem;
+  }
+
+  .load-more-btn {
+    background-color: transparent;
+    color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+    padding: 1rem 3rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: var(--transition);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .load-more-btn:hover {
+    background-color: var(--color-primary);
+    color: white;
+  }
+
+  .remaining-count {
+    opacity: 0.7;
+    font-size: 0.85rem;
+  }
+</style>

@@ -1,0 +1,155 @@
+---
+// Smooth scroll to top button with best practices
+---
+
+<button 
+	class="scroll-to-top" 
+	id="scrollToTop" 
+	aria-label="Scroll to top"
+	title="Back to top"
+>
+	<span class="arrow-text" aria-hidden="true">TOP</span>
+</button>
+
+<script>
+	const scrollBtn = document.getElementById('scrollToTop') as HTMLButtonElement;
+	let isScrolling: number | null = null;
+	
+	// Throttled scroll handler for better performance
+	const handleScroll = () => {
+		// Clear existing timeout
+		if (isScrolling !== null) {
+			window.clearTimeout(isScrolling);
+		}
+		
+		// Set timeout to run after scrolling ends
+		isScrolling = window.setTimeout(() => {
+			const scrollPosition = window.scrollY || document.documentElement.scrollTop;
+			
+			if (scrollPosition > 500) {
+				scrollBtn?.classList.add('visible');
+				scrollBtn?.setAttribute('tabindex', '0');
+			} else {
+				scrollBtn?.classList.remove('visible');
+				scrollBtn?.setAttribute('tabindex', '-1');
+			}
+		}, 100);
+	};
+
+	// Add scroll listener with passive for better performance
+	window.addEventListener('scroll', handleScroll, { passive: true });
+
+	// Scroll to top on click
+	scrollBtn?.addEventListener('click', () => {
+		window.scrollTo({
+			top: 0,
+			behavior: 'smooth'
+		});
+		
+		// Focus management - move focus to top of page
+		const mainContent = document.querySelector('h1, main, [role="main"]') as HTMLElement;
+		if (mainContent) {
+			mainContent.focus({ preventScroll: true });
+		}
+	});
+
+	// Keyboard support (Enter and Space)
+	scrollBtn?.addEventListener('keydown', (e) => {
+		if (e.key === 'Enter' || e.key === ' ') {
+			e.preventDefault();
+			scrollBtn.click();
+		}
+	});
+
+	// Initialize button state
+	handleScroll();
+</script>
+
+<style>
+	.scroll-to-top {
+		position: fixed;
+		bottom: 2rem;
+		right: 2rem;
+		width: 54px;
+		height: 54px;
+		background-color: transparent;
+		color: var(--color-primary);
+		border: 1px solid var(--color-primary);
+		border-radius: 50%;
+		cursor: pointer;
+		opacity: 0;
+		visibility: hidden;
+		pointer-events: none;
+		transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+		z-index: 999;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		outline-offset: 3px;
+	}
+
+	.arrow-text {
+		font-size: 11px;
+		font-weight: 400;
+		line-height: 1;
+		letter-spacing: 0.15em;
+		font-family: var(--font-secondary);
+		text-transform: uppercase;
+		color: var(--color-primary);
+		user-select: none;
+		transition: color 0.3s ease;
+	}
+
+	.scroll-to-top.visible {
+		opacity: 1;
+		visibility: visible;
+		pointer-events: auto;
+	}
+
+	.scroll-to-top:hover {
+		background-color: var(--color-primary);
+		border-color: var(--color-primary);
+		transform: translateY(-3px);
+		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+	}
+
+	.scroll-to-top:hover .arrow-text {
+		color: white;
+	}
+
+	.scroll-to-top:focus {
+		outline: 2px solid var(--color-accent);
+		outline-offset: 3px;
+	}
+
+	.scroll-to-top:active {
+		transform: translateY(-1px);
+		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+	}
+
+	/* Respect user's motion preferences */
+	@media (prefers-reduced-motion: reduce) {
+		.scroll-to-top {
+			transition: opacity 0.3s ease, visibility 0.3s ease;
+		}
+		
+		.scroll-to-top:hover {
+			transform: none;
+		}
+		
+		.scroll-to-top:active {
+			transform: none;
+		}
+	}
+
+	/* Mobile adjustments */
+	@media (max-width: 768px) {
+		.scroll-to-top {
+			bottom: 1.5rem;
+			right: 1.5rem;
+			width: 48px;
+			height: 48px;
+		}
+	}
+</style>

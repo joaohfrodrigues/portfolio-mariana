@@ -1,0 +1,222 @@
+---
+import type { PortfolioProject } from '../data/portfolioProjects';
+
+interface Props {
+	project: PortfolioProject;
+	index: number;
+}
+
+const { project, index } = Astro.props;
+---
+
+<div class="project-section" data-project={index}>
+	<div class="container">
+		<div class="project-content-wrapper">
+			<div class="project-info">
+				<span class="project-number">{String(index + 1).padStart(2, '0')}</span>
+				<h2 class="project-title">{project.title}</h2>
+				<p class="project-category">{project.category}</p>
+				<p class="project-description">{project.description}</p>
+				<div class="project-tags">
+					{project.tags.map((tag) => (
+						<span class="tag">{tag}</span>
+					))}
+				</div>
+				<span class="project-year">{project.year}</span>
+			</div>
+			<div class="project-images">
+				{project.images.filter(img => img.type === 'main').map((img, imgIndex) => (
+					<div 
+						class="project-image-container main"
+						data-image-index={imgIndex}
+					>
+						<img src={img.url} alt={`${project.title} - Image ${imgIndex + 1}`} class="project-image" />
+					</div>
+				))}
+				{project.images.filter(img => img.type === 'side').length > 0 && (
+					<div class="side-images-grid">
+						{project.images.filter(img => img.type === 'side').map((img, imgIndex) => (
+							<div 
+								class="project-image-container side"
+								data-image-index={imgIndex}
+							>
+								<img src={img.url} alt={`${project.title} - Side Image ${imgIndex + 1}`} class="project-image" />
+							</div>
+						))}
+					</div>
+				)}
+			</div>
+		</div>
+	</div>
+</div>
+
+<style>
+	.container {
+		max-width: 1200px;
+		margin: 0 auto;
+		padding: 0 2rem;
+	}
+
+	.project-section {
+		min-height: 100vh;
+		display: flex;
+		align-items: center;
+		padding: 6rem 0;
+		border-bottom: 1px solid #e0e0d8;
+	}
+
+	.project-section:last-child {
+		border-bottom: none;
+	}
+
+	.project-content-wrapper {
+		display: flex;
+		flex-direction: column;
+		gap: 4rem;
+		align-items: center;
+		width: 100%;
+	}
+
+	.project-info {
+		text-align: center;
+		max-width: 800px;
+		opacity: 0;
+		transform: translateY(-30px);
+		transition: none;
+	}
+
+	.project-section.visible .project-info {
+		opacity: 1;
+		transform: translateY(0);
+	}
+
+	.project-number {
+		font-size: 0.875rem;
+		color: #8b7355;
+		letter-spacing: 0.2em;
+		font-family: var(--font-secondary);
+	}
+
+	.project-title {
+		font-size: 2.5rem;
+		margin: 1rem 0;
+		font-family: var(--font-primary);
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+		font-weight: 300;
+		line-height: 1.2;
+	}
+
+	.project-category {
+		font-size: 0.9rem;
+		color: #8b7355;
+		text-transform: uppercase;
+		letter-spacing: 0.15em;
+		margin-bottom: 1.5rem;
+	}
+
+	.project-description {
+		font-size: 1.05rem;
+		color: #6a6a6a;
+		line-height: 1.8;
+		margin-bottom: 2rem;
+	}
+
+	.project-tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		margin-bottom: 1.5rem;
+		justify-content: center;
+	}
+
+	.project-tags .tag {
+		padding: 0.5rem 1rem;
+		background-color: #f5f5f0;
+		font-size: 0.85rem;
+		color: #4a4a4a;
+		border: 1px solid #e0e0d8;
+	}
+
+	.project-year {
+		font-size: 0.875rem;
+		color: #8b7355;
+		font-family: var(--font-secondary);
+	}
+
+	.project-images {
+		width: 100%;
+		max-width: 1400px;
+		display: flex;
+		flex-direction: column;
+		gap: 2rem;
+		align-items: center;
+	}
+
+	.side-images-grid {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 1rem;
+		max-width: 800px;
+		width: 100%;
+	}
+
+	.project-image-container {
+		overflow: hidden;
+		background-color: #f5f5f0;
+		box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+		opacity: 0;
+		transform: translateY(50px) scale(0.95);
+		transition: none;
+	}
+
+	.project-image-container.main {
+		width: 100%;
+	}
+
+	.project-image-container.main img {
+		width: 100%;
+		height: auto;
+		display: block;
+	}
+
+	.project-image-container.side {
+		width: 100%;
+	}
+
+	.project-image-container.side img {
+		width: 100%;
+		height: auto;
+		display: block;
+	}
+
+	.project-section.visible .project-image-container {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+
+	.project-image {
+		transform: scale(1.05);
+		transition: none;
+	}
+
+	.project-section.visible .project-image {
+		transform: scale(1);
+	}
+
+	@media (max-width: 968px) {
+		.project-title {
+			font-size: 2rem;
+		}
+
+		.project-section {
+			min-height: auto;
+			padding: 4rem 0;
+		}
+
+		.side-images-grid {
+			grid-template-columns: 1fr;
+			max-width: 100%;
+		}
+	}
+</style>

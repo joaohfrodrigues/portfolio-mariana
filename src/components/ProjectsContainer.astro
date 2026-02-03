@@ -1,0 +1,22 @@
+---
+import ProjectSection from './ProjectSection.astro';
+import type { PortfolioProject } from '../data/portfolioProjects';
+
+interface Props {
+	projects: PortfolioProject[];
+}
+
+const { projects } = Astro.props;
+---
+
+<section id="projects" class="projects">
+	{projects.map((project, index) => (
+		<ProjectSection project={project} index={index} />
+	))}
+</section>
+
+<style>
+	.projects {
+		background-color: white;
+	}
+</style>

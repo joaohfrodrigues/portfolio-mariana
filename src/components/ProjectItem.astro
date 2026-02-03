@@ -1,0 +1,38 @@
+---
+interface Props {
+  number: string;
+  title: string;
+  category: string;
+  description: string;
+  tags: string[];
+  year: number;
+  image: string;
+}
+
+const { number, title, category, description, tags, year, image } = Astro.props;
+---
+
+<article class="project-section">
+	<div class="project-container">
+		<div class="project-image-wrapper">
+			<img 
+				src={image} 
+				alt={title}
+				class="project-image"
+				loading="lazy"
+			/>
+		</div>
+		<div class="project-info">
+			<span class="project-number">{number}</span>
+			<h2 class="project-title">{title}</h2>
+			<p class="project-category">{category}</p>
+			<p class="project-description">{description}</p>
+			<div class="project-meta">
+				<div class="project-tags">
+					{tags.map(tag => <span class="tag">{tag}</span>)}
+				</div>
+				<span class="project-year">{year}</span>
+			</div>
+		</div>
+	</div>
+</article>

@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import ProjectsContainer from '../components/ProjectsContainer.astro';
+import ContactSection from '../components/ContactSection.astro';
+import { portfolioData } from '../data/portfolio';
+import { portfolioProjects } from '../data/portfolioProjects';
+---
+
+<Layout title="Mariana Portfolio" description="Creative designer showcasing design projects">
+	<Hero 
+		name={portfolioData.name}
+		title={portfolioData.title}
+		bio={portfolioData.bio}
+	/>
+
+	<ProjectsContainer projects={portfolioProjects} />
+
+	<ContactSection />
+</Layout>
+
+<script>
+	import { initializeProjectAnimations } from '../scripts/projectAnimations';
+	initializeProjectAnimations();
+</script>

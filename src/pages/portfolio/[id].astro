@@ -1,0 +1,289 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { portfolioProjects } from '../../data/portfolioProjects';
+
+export function getStaticPaths() {
+  return portfolioProjects.map((project) => ({
+    params: { id: project.id.toString() },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const currentIndex = portfolioProjects.findIndex(p => p.id === project.id);
+const prevProject = currentIndex > 0 ? portfolioProjects[currentIndex - 1] : null;
+const nextProject = currentIndex < portfolioProjects.length - 1 ? portfolioProjects[currentIndex + 1] : null;
+---
+
+<Layout title={`${project.title} - Mariana's Portfolio`} description={project.description}>
+	<article class="project-detail">
+		<div class="container">
+			<div class="project-header">
+				<a href="/#projects" class="back-link">← Back to Portfolio</a>
+				<div class="project-meta">
+					<span class="project-number">{String(project.id).padStart(2, '0')} / {String(portfolioProjects.length).padStart(2, '0')}</span>
+				</div>
+			</div>
+
+			<div class="project-content">
+				<div class="project-image-container">
+					<img src={project.image} alt={project.title} class="project-image" />
+				</div>
+
+				<div class="project-info">
+					<h1 class="project-title">{project.title}</h1>
+					
+					{project.category && (
+						<p class="project-category">{project.category}</p>
+					)}
+
+					<div class="project-description">
+						<p>{project.description}</p>
+						
+						{project.details && (
+							<div class="project-details">
+								{project.details.map((detail: string) => (
+									<p>{detail}</p>
+								))}
+							</div>
+						)}
+					</div>
+
+					{project.tags && project.tags.length > 0 && (
+						<div class="project-tags">
+							{project.tags.map((tag: string) => (
+								<span class="tag">{tag}</span>
+							))}
+						</div>
+					)}
+
+					{project.year && (
+						<div class="project-year">
+							<span class="year-label">Year</span>
+							<span class="year-value">{project.year}</span>
+						</div>
+					)}
+				</div>
+			</div>
+
+			<nav class="project-navigation">
+				{prevProject && (
+					<a href={`/portfolio/${prevProject.id}`} class="nav-link prev">
+						<span class="nav-label">Previous</span>
+						<span class="nav-title">{prevProject.title}</span>
+					</a>
+				)}
+				{nextProject && (
+					<a href={`/portfolio/${nextProject.id}`} class="nav-link next">
+						<span class="nav-label">Next</span>
+						<span class="nav-title">{nextProject.title}</span>
+					</a>
+				)}
+			</nav>
+		</div>
+	</article>
+</Layout>
+
+<style>
+	.container {
+		max-width: 1400px;
+		margin: 0 auto;
+		padding: 0 2rem;
+	}
+
+	.project-detail {
+		padding: 4rem 0 6rem;
+		background: var(--color-bg);
+	}
+
+	.project-header {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		margin-bottom: 3rem;
+		padding-bottom: 1.5rem;
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.back-link {
+		color: var(--color-text-light);
+		font-size: 0.95rem;
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+		transition: var(--transition);
+		border: none;
+	}
+
+	.back-link:hover {
+		color: var(--color-primary);
+		border: none;
+	}
+
+	.project-meta {
+		color: var(--color-text-light);
+		font-size: 0.85rem;
+		letter-spacing: 0.15em;
+	}
+
+	.project-content {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 4rem;
+		margin-bottom: 4rem;
+	}
+
+	.project-image-container {
+		position: relative;
+	}
+
+	.project-image {
+		width: 100%;
+		height: auto;
+		display: block;
+		box-shadow: var(--shadow-md);
+	}
+
+	.project-info {
+		padding-top: 1rem;
+	}
+
+	.project-title {
+		margin-bottom: 1rem;
+		line-height: 1.1;
+	}
+
+	.project-category {
+		text-transform: lowercase;
+		letter-spacing: 0.15em;
+		font-size: 0.9rem;
+		color: var(--color-text-light);
+		margin-bottom: 2rem;
+	}
+
+	.project-description {
+		margin-bottom: 2.5rem;
+		line-height: 1.8;
+	}
+
+	.project-description p {
+		margin-bottom: 1.5rem;
+	}
+
+	.project-details {
+		margin-top: 2rem;
+		padding-top: 2rem;
+		border-top: 1px solid var(--color-border);
+	}
+
+	.project-tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		margin-bottom: 2rem;
+	}
+
+	.tag {
+		padding: 0.5rem 1.25rem;
+		background: white;
+		border: 1px solid var(--color-border);
+		font-size: 0.85rem;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: var(--color-text-light);
+	}
+
+	.project-year {
+		display: flex;
+		gap: 1rem;
+		padding-top: 2rem;
+		border-top: 1px solid var(--color-border);
+	}
+
+	.year-label {
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+		font-size: 0.85rem;
+		color: var(--color-text-light);
+	}
+
+    .year-value {
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        font-size: 0.85rem;
+        color: var(--color-text-light);
+    }
+
+	.project-navigation {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 2rem;
+		padding-top: 3rem;
+		border-top: 1px solid var(--color-border);
+	}
+
+	.nav-link {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		padding: 2rem;
+		background: white;
+		transition: var(--transition);
+		box-shadow: var(--shadow-sm);
+		border: none;
+	}
+
+	.nav-link:hover {
+		box-shadow: var(--shadow-md);
+		transform: translateY(-2px);
+		border: none;
+	}
+
+	.nav-link.next {
+		text-align: right;
+		margin-left: auto;
+	}
+
+	.nav-label {
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+		font-size: 0.75rem;
+		color: var(--color-text-light);
+	}
+
+	.nav-title {
+		font-family: var(--font-primary);
+		font-size: 1.25rem;
+		color: var(--color-primary);
+	}
+
+	@media (max-width: 968px) {
+		.project-content {
+			grid-template-columns: 1fr;
+			gap: 3rem;
+		}
+
+		.project-navigation {
+			grid-template-columns: 1fr;
+		}
+
+		.nav-link.next {
+			text-align: left;
+		}
+	}
+
+	@media (max-width: 640px) {
+		.container {
+			padding: 0 1.5rem;
+		}
+
+		.project-detail {
+			padding: 2rem 0 4rem;
+		}
+
+		.project-header {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 1rem;
+		}
+	}
+</style>

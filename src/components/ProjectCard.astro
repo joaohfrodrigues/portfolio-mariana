@@ -1,0 +1,173 @@
+---
+interface Props {
+  id: number;
+  title: string;
+  description: string;
+  tags: string[];
+  year: number;
+  image?: string;
+  category?: string;
+}
+
+const { id, title, description, tags, year, image, category } = Astro.props;
+const projectUrl = "/portfolio/" + String(id);
+---
+
+<a href={projectUrl} class="project-card">
+  {image && (
+    <div class="project-image">
+      <img src={image} alt={title} loading="lazy" />
+      <div class="image-overlay">
+        <span class="view-project">View Project</span>
+      </div>
+    </div>
+  )}
+  <div class="project-content">
+    {category && <p class="category">{category}</p>}
+    <h3>{title}</h3>
+    <p class="description">{description}</p>
+    <div class="card-footer">
+      <div class="tags">
+        {tags.slice(0, 2).map((tag) => (
+          <span class="tag">{tag}</span>
+        ))}
+      </div>
+      <p class="year">{year}</p>
+    </div>
+  </div>
+</a>
+
+<style>
+  .project-card {
+    background-color: white;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    text-decoration: none;
+    border: none;
+  }
+
+  .project-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-4px);
+    border: none;
+  }
+
+  .project-image {
+    width: 100%;
+    height: 280px;
+    background-color: var(--color-light);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+  }
+
+  .image-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: var(--transition);
+  }
+
+  .project-card:hover .image-overlay {
+    opacity: 1;
+  }
+
+  .project-card:hover .project-image img {
+    transform: scale(1.05);
+  }
+
+  .view-project {
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-size: 0.85rem;
+    font-weight: 400;
+  }
+
+  .project-content {
+    padding: 2rem 1.75rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .category {
+    text-transform: lowercase;
+    letter-spacing: 0.12em;
+    font-size: 0.8rem;
+    color: var(--color-text-light);
+    margin-bottom: 0.75rem;
+  }
+
+  h3 {
+    color: var(--color-primary);
+    margin-bottom: 1rem;
+    font-size: 1.35rem;
+    line-height: 1.3;
+  }
+
+  .description {
+    color: var(--color-text-light);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+    line-height: 1.7;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tag {
+    display: inline-block;
+    background-color: transparent;
+    color: var(--color-text-light);
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--color-border);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .year {
+    color: var(--color-text-light);
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    margin: 0;
+  }  .year {
+    color: #999;
+    font-size: 0.9rem;
+    margin-top: auto;
+  }
+</style>

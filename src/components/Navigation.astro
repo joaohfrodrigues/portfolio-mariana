@@ -1,0 +1,163 @@
+---
+// Interactive navigation with mobile menu
+---
+
+<nav class="navbar">
+	<div class="nav-container">
+		<a href="/" class="nav-logo">Mariana</a>
+		<button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+			<span></span>
+			<span></span>
+			<span></span>
+		</button>
+		<ul class="nav-menu" id="navMenu">
+			<li><a href="/">Home</a></li>
+			<li><a href="/#projects">Projects</a></li>
+			<li><a href="/#contact">Contact</a></li>
+		</ul>
+	</div>
+</nav>
+
+<script>
+	const toggle = document.getElementById('navToggle');
+	const menu = document.getElementById('navMenu');
+	
+	toggle?.addEventListener('click', () => {
+		menu?.classList.toggle('active');
+		toggle?.classList.toggle('active');
+	});
+
+	// Close menu when clicking a link
+	const navLinks = menu?.querySelectorAll('a');
+	navLinks?.forEach(link => {
+		link.addEventListener('click', () => {
+			menu?.classList.remove('active');
+			toggle?.classList.remove('active');
+		});
+	});
+
+	// Close menu when clicking outside
+	document.addEventListener('click', (e) => {
+		if (!toggle?.contains(e.target as Node) && !menu?.contains(e.target as Node)) {
+			menu?.classList.remove('active');
+			toggle?.classList.remove('active');
+		}
+	});
+</script>
+
+<style>
+	.navbar {
+		background-color: white;
+		box-shadow: var(--shadow-sm);
+		position: sticky;
+		top: 0;
+		z-index: 100;
+	}
+
+	.nav-container {
+		max-width: 1400px;
+		margin: 0 auto;
+		padding: 1.5rem 2rem;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+	}
+
+	.nav-logo {
+		font-family: var(--font-primary);
+		font-size: 1.5rem;
+		color: var(--color-primary);
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		border: none;
+	}
+
+	.nav-logo:hover {
+		border: none;
+	}
+
+	.nav-toggle {
+		display: none;
+		flex-direction: column;
+		gap: 4px;
+		background: none;
+		border: none;
+		padding: 0.5rem;
+		cursor: pointer;
+	}
+
+	.nav-toggle span {
+		width: 24px;
+		height: 2px;
+		background-color: var(--color-primary);
+		transition: var(--transition);
+	}
+
+	.nav-toggle.active span:nth-child(1) {
+		transform: rotate(45deg) translate(5px, 5px);
+	}
+
+	.nav-toggle.active span:nth-child(2) {
+		opacity: 0;
+	}
+
+	.nav-toggle.active span:nth-child(3) {
+		transform: rotate(-45deg) translate(7px, -6px);
+	}
+
+	.nav-menu {
+		display: flex;
+		gap: 2.5rem;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.nav-menu a {
+		color: var(--color-text);
+		font-size: 0.9rem;
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+		transition: var(--transition);
+		border: none;
+	}
+
+	.nav-menu a:hover {
+		color: var(--color-accent);
+		border: none;
+	}
+
+	@media (max-width: 768px) {
+		.nav-toggle {
+			display: flex;
+		}
+
+		.nav-menu {
+			position: absolute;
+			top: 100%;
+			left: 0;
+			right: 0;
+			background: white;
+			flex-direction: column;
+			gap: 0;
+			padding: 0;
+			box-shadow: var(--shadow-md);
+			max-height: 0;
+			overflow: hidden;
+			transition: max-height 0.3s ease;
+		}
+
+		.nav-menu.active {
+			max-height: 400px;
+		}
+
+		.nav-menu li {
+			border-bottom: 1px solid var(--color-border);
+		}
+
+		.nav-menu a {
+			display: block;
+			padding: 1.25rem 2rem;
+		}
+	}
+</style>

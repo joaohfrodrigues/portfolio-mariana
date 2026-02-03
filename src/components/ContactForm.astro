@@ -1,0 +1,293 @@
+---
+// Interactive contact form with validation
+---
+
+<form class="contact-form" id="contactForm" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+  <input type="hidden" name="form-name" value="contact" />
+  <input type="hidden" name="bot-field" />
+  
+  <div class="form-grid">
+    <div class="form-group">
+      <label for="name">Name</label>
+      <input 
+        type="text" 
+        id="name" 
+        name="name" 
+        required 
+        placeholder="Your name"
+      />
+      <span class="error-message" id="name-error"></span>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input 
+        type="email" 
+        id="email" 
+        name="email" 
+        required 
+        placeholder="your@email.com"
+      />
+      <span class="error-message" id="email-error"></span>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="subject">Subject</label>
+    <input 
+      type="text" 
+      id="subject" 
+      name="subject" 
+      required 
+      placeholder="What is this about?"
+    />
+    <span class="error-message" id="subject-error"></span>
+  </div>
+
+  <div class="form-group">
+    <label for="message">Message</label>
+    <textarea 
+      id="message" 
+      name="message" 
+      rows="6" 
+      required 
+      placeholder="Your message here..."
+    ></textarea>
+    <span class="error-message" id="message-error"></span>
+  </div>
+
+  <div class="form-actions">
+    <button type="submit" class="submit-btn">
+      <span class="btn-text">Send Message</span>
+      <span class="btn-loading">Sending...</span>
+    </button>
+  </div>
+
+  <div class="form-status" id="formStatus"></div>
+</form>
+
+<script>
+  const form = document.getElementById('contactForm') as HTMLFormElement;
+  const submitBtn = form?.querySelector('.submit-btn') as HTMLButtonElement;
+  const btnText = submitBtn?.querySelector('.btn-text') as HTMLElement;
+  const btnLoading = submitBtn?.querySelector('.btn-loading') as HTMLElement;
+  const formStatus = document.getElementById('formStatus') as HTMLElement;
+
+  // Email validation regex
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  // Validate field
+  function validateField(field: HTMLInputElement | HTMLTextAreaElement) {
+    const errorElement = document.getElementById(field.id + '-error') as HTMLElement;
+    
+    if (!field.value.trim()) {
+      errorElement.textContent = 'This field is required';
+      field.classList.add('invalid');
+      return false;
+    }
+
+    if (field.type === 'email' && !emailRegex.test(field.value)) {
+      errorElement.textContent = 'Please enter a valid email address';
+      field.classList.add('invalid');
+      return false;
+    }
+
+    errorElement.textContent = '';
+    field.classList.remove('invalid');
+    return true;
+  }
+
+  // Add real-time validation
+  form?.querySelectorAll('input, textarea').forEach((field) => {
+    field.addEventListener('blur', () => {
+      validateField(field as HTMLInputElement | HTMLTextAreaElement);
+    });
+
+    field.addEventListener('input', () => {
+      if (field.classList.contains('invalid')) {
+        validateField(field as HTMLInputElement | HTMLTextAreaElement);
+      }
+    });
+  });
+
+  // Handle form submission
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    // Validate all fields
+    const fields = form.querySelectorAll('input:not([type="hidden"]), textarea');
+    let isValid = true;
+
+    fields.forEach((field) => {
+      if (!validateField(field as HTMLInputElement | HTMLTextAreaElement)) {
+        isValid = false;
+      }
+    });
+
+    if (!isValid) {
+      formStatus.textContent = 'Please fix the errors above';
+      formStatus.className = 'form-status error';
+      return;
+    }
+
+    // Show loading state
+    submitBtn.disabled = true;
+    submitBtn.classList.add('loading');
+    formStatus.textContent = '';
+
+    try {
+      // Submit to Netlify (or your preferred service)
+      const formData = new FormData(form);
+      const contentType = 'application/x-www-form-urlencoded';
+      
+      const response = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': contentType },
+        body: new URLSearchParams(formData as any).toString()
+      });
+
+      if (response.ok) {
+        formStatus.textContent = 'Thank you! Your message has been sent successfully.';
+        formStatus.className = 'form-status success';
+        form.reset();
+        
+        // Reset button state after 3 seconds
+        setTimeout(() => {
+          submitBtn.disabled = false;
+          submitBtn.classList.remove('loading');
+        }, 3000);
+      } else {
+        throw new Error('Form submission failed');
+      }
+    } catch (error) {
+      formStatus.textContent = 'Sorry, there was an error sending your message. Please try again or email directly.';
+      formStatus.className = 'form-status error';
+      submitBtn.disabled = false;
+      submitBtn.classList.remove('loading');
+    }
+  });
+</script>
+
+<style>
+  .contact-form {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .form-group {
+    margin-bottom: 1rem;
+  }
+
+  label {
+    display: block;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.4rem;
+    color: var(--color-text);
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    border: 1px solid var(--color-border);
+    background: white;
+    font-family: var(--font-secondary);
+    font-size: 1rem;
+    color: var(--color-text);
+    transition: var(--transition);
+  }
+
+  input:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+  }
+
+  input.invalid,
+  textarea.invalid {
+    border-color: #e74c3c;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 150px;
+  }
+
+  .error-message {
+    display: block;
+    color: #e74c3c;
+    font-size: 0.85rem;
+    margin-top: 0.35rem;
+    min-height: 1.2em;
+  }
+
+  .form-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 1.5rem;
+  }
+
+  .submit-btn {
+    min-width: 200px;
+    position: relative;
+  }
+
+  .btn-loading {
+    display: none;
+  }
+
+  .submit-btn.loading .btn-text {
+    display: none;
+  }
+
+  .submit-btn.loading .btn-loading {
+    display: inline;
+  }
+
+  .submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .form-status {
+    margin-top: 2rem;
+    padding: 1rem;
+    text-align: center;
+    border-radius: 4px;
+    font-size: 0.95rem;
+  }
+
+  .form-status.success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+  }
+
+  .form-status.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+  }
+
+  @media (max-width: 640px) {
+    .form-grid {
+      grid-template-columns: 1fr;
+      gap: 0;
+      margin-bottom: 0;
+    }
+
+    input,
+    textarea {
+      padding: 0.875rem 1rem;
+    }
+  }
+</style>

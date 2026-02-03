@@ -1,0 +1,244 @@
+---
+import { portfolioData } from '../data/portfolio';
+import Navigation from '../components/Navigation.astro';
+import ScrollToTop from '../components/ScrollToTop.astro';
+
+interface Props {
+	title: string;
+	description?: string;
+	ogImage?: string;
+	ogType?: string;
+}
+
+const { 
+	title, 
+	description = "Mariana's Portfolio - Designer & Creative Professional",
+	ogImage = "/og-image.png",
+	ogType = "website"
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="description" content={description} />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<link rel="canonical" href={canonicalURL} />
+		
+		<!-- Open Graph / Facebook -->
+		<meta property="og:type" content={ogType} />
+		<meta property="og:url" content={canonicalURL} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content={new URL(ogImage, Astro.site)} />
+		
+		<!-- Twitter -->
+		<meta property="twitter:card" content="summary_large_image" />
+		<meta property="twitter:url" content={canonicalURL} />
+		<meta property="twitter:title" content={title} />
+		<meta property="twitter:description" content={description} />
+		<meta property="twitter:image" content={new URL(ogImage, Astro.site)} />
+		
+		<title>{title}</title>
+		<style is:global>
+			@font-face {
+				font-family: 'The Seasons';
+				src: url('/fonts/The Seasons Regular.ttf') format('truetype');
+				font-weight: normal;
+				font-style: normal;
+				font-display: swap;
+			}
+
+			@font-face {
+				font-family: 'TT Drugs';
+				src: url('/fonts/TT Drugs Trial Regular.otf') format('opentype');
+				font-weight: normal;
+				font-style: normal;
+				font-display: swap;
+			}
+
+			:root {
+				--color-primary: #1a1a1a;
+				--color-secondary: #4a4a4a;
+				--color-accent: #8b7355;
+				--color-light: #f5f5f0;
+				--color-bg: #fafaf8;
+				--color-dark: #1a1a1a;
+				--color-border: #e0e0d8;
+				--color-text: #2a2a2a;
+				--color-text-light: #6a6a6a;
+				
+				--font-primary: 'The Seasons', 'Crimson Text', 'Cormorant', 'Playfair Display', Georgia, serif;
+				--font-secondary: 'TT Drugs', -apple-system, BlinkMacSystemFont, sans-serif;
+				
+				--transition: all 0.3s ease;
+				--shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+				--shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+			}
+
+			* {
+				margin: 0;
+				padding: 0;
+				box-sizing: border-box;
+			}
+
+			html {
+				font-family: var(--font-secondary);
+				background-color: var(--color-bg);
+				color: var(--color-text);
+				scroll-behavior: smooth;
+			}
+
+			body {
+				line-height: 1.7;
+				font-weight: 300;
+				letter-spacing: 0.01em;
+			}
+
+			h1, h2, h3, h4, h5, h6 {
+				font-family: var(--font-primary);
+				margin-bottom: 0.5rem;
+				font-weight: 400;
+				letter-spacing: 0.02em;
+				line-height: 1.2;
+			}
+
+			h1 {
+				font-size: clamp(3rem, 8vw, 5rem);
+				font-weight: 300;
+				text-transform: uppercase;
+				letter-spacing: 0.15em;
+			}
+
+			h2 {
+				font-size: clamp(2rem, 4vw, 3rem);
+				margin-top: 3rem;
+				margin-bottom: 2rem;
+				font-weight: 300;
+				text-transform: uppercase;
+				letter-spacing: 0.1em;
+			}
+
+			h3 {
+				font-size: 1.25rem;
+				font-weight: 400;
+				letter-spacing: 0.05em;
+			}
+
+			p {
+				margin-bottom: 1rem;
+				color: var(--color-text-light);
+			}
+
+			a {
+				color: var(--color-primary);
+				text-decoration: none;
+				transition: var(--transition);
+				border-bottom: 1px solid transparent;
+			}
+
+			a:hover {
+				color: var(--color-accent);
+				border-bottom-color: var(--color-accent);
+			}
+
+			button {
+				background-color: transparent;
+				color: var(--color-primary);
+				border: 1px solid var(--color-primary);
+				padding: 0.875rem 2.5rem;
+				border-radius: 0;
+				cursor: pointer;
+				transition: var(--transition);
+				font-family: var(--font-secondary);
+				text-transform: uppercase;
+				letter-spacing: 0.1em;
+				font-size: 0.875rem;
+				font-weight: 400;
+			}
+
+			button:hover {
+				background-color: var(--color-primary);
+				color: white;
+			}
+		</style>
+	</head>
+	<body>
+		<Navigation />
+
+		<main>
+			<slot />
+		</main>
+
+		<ScrollToTop />
+
+		<footer class="footer">
+			<div class="footer-content">
+				<p>&copy; {new Date().getFullYear()} {portfolioData.name}. All rights reserved.</p>
+				<div class="social-links">
+					<a href={portfolioData.contact.instagram} target="_blank">Instagram</a>
+					<a href={portfolioData.contact.linkedin} target="_blank">LinkedIn</a>
+					<a href={`mailto:${portfolioData.contact.email}`}>Email</a>
+				</div>
+			</div>
+		</footer>
+
+		<style>
+			main {
+				min-height: calc(100vh - 200px);
+			}
+
+			.footer {
+				background-color: var(--color-dark);
+				color: white;
+				padding: 3rem 2rem;
+				margin-top: 4rem;
+			}
+
+			.footer-content {
+				max-width: 1400px;
+				margin: 0 auto;
+				text-align: center;
+			}
+
+			.footer-content p {
+				color: rgba(255, 255, 255, 0.8);
+				margin-bottom: 1.5rem;
+			}
+
+			.social-links {
+				margin-top: 1rem;
+				display: flex;
+				gap: 2rem;
+				justify-content: center;
+			}
+
+			.sfooter {
+					padding: 2rem 1.5rem;
+				}
+
+				.social-links {
+					gaptom-color: var(--color-accent);
+			}
+
+			@media (max-width: 768px) {
+				.nav-menu {
+					gap: 1rem;
+				}
+
+				h1 {
+					font-size: 2rem;
+				}
+
+				h2 {
+					font-size: 1.5rem;
+				}
+			}
+		</style>
+	</body>
+</html>
