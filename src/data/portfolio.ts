@@ -1,6 +1,6 @@
 export const portfolioData = {
-  name: "Mariana C. Nascimento",
-  title: "Designer & Creative Professional",
+  name: "Mariana Nascimento",
+  title: "photography. 3d modelling. design.",
   bio: "Passionate about creating innovative and beautiful designs across multiple disciplines including 3D modelling, interior design, and photography.",
   contact: {
     email: "marianacnascimento74@gmail.com",

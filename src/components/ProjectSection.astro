@@ -155,19 +155,33 @@ const { project, index } = Astro.props;
 
 	.side-images-grid {
 		display: grid;
-		grid-template-columns: repeat(2, 1fr);
+		grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
 		gap: 1rem;
-		max-width: 800px;
+		max-width: 1000px;
 		width: 100%;
+		opacity: 0;
+		transform: translateY(50px) scale(0.95);
+		transition: none;
+	}
+
+	/* Ensure maximum 4 columns */
+	.side-images-grid {
+		grid-template-columns: repeat(auto-fit, minmax(max(200px, calc(25% - 0.75rem)), 1fr));
 	}
 
 	.project-image-container {
 		overflow: hidden;
 		background-color: #f5f5f0;
-		box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+		box-shadow: none;
 		opacity: 0;
 		transform: translateY(50px) scale(0.95);
 		transition: none;
+	}
+
+	/* Side images inside the grid should be visible by default since grid handles animation */
+	.side-images-grid .project-image-container.side {
+		opacity: 1;
+		transform: none;
 	}
 
 	.project-image-container.main {

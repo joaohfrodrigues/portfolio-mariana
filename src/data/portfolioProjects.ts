@@ -19,173 +19,117 @@ export interface PortfolioProject {
 export const portfolioProjects: PortfolioProject[] = [
   {
     id: 1,
-    title: "Contemporary Minimalism",
-    category: "interior design",
-    description: "A minimalist approach to modern living spaces, focusing on clean lines, natural materials, and functional aesthetics. This project explores the balance between form and function in residential design.",
+    title: "Product Photography",
+    category: "product photography",
+    description: "A curated selection of product photography focused on texture, material, and form.",
     details: [
-      "The design emphasizes open spaces and natural light, creating an atmosphere of calm and clarity.",
-      "Material selection focuses on sustainability and timeless appeal."
+      "Lighting and composition emphasize the tactile qualities of each product.",
+      "Series captured across multiple setups to highlight finish and scale."
     ],
-    tags: ["Interior Design", "Minimalism", "Residential"],
-    year: 2025,
-    image: "/1.png",
-    folder: "contemporary-minimalism",
-    images: [{ url: "/1.png", type: "main" }]
+    tags: ["Photography", "Product", "Studio"],
+    year: 2024,
+    image: "/projects/1_product_photography/1.png",
+    folder: "1_product_photography",
+    images: [
+      { url: "/projects/1_product_photography/1.png", type: "main" },
+      { url: "/projects/1_product_photography/2.jpeg", type: "side" },
+      { url: "/projects/1_product_photography/3.jpeg", type: "side" },
+      { url: "/projects/1_product_photography/4.png", type: "side" },
+      { url: "/projects/1_product_photography/5.jpeg", type: "side" },
+      { url: "/projects/1_product_photography/6.png", type: "side" },
+      { url: "/projects/1_product_photography/7.jpg", type: "side" },
+      { url: "/projects/1_product_photography/8.png", type: "side" },
+      { url: "/projects/1_product_photography/9.png", type: "side" },
+      { url: "/projects/1_product_photography/10.png", type: "side" }
+    ]
   },
   {
     id: 2,
-    title: "Urban Sanctuary",
-    category: "architecture & design",
-    description: "Creating peaceful retreats within urban environments. This collection showcases how thoughtful design can transform compact city spaces into serene sanctuaries.",
+    title: "Technical Drawings",
+    category: "technical drawings",
+    description: "Detailed technical drawings showcasing precision, scale, and construction logic.",
     details: [
-      "Strategic use of vertical space and natural elements to maximize comfort.",
-      "Integration of biophilic design principles to enhance wellbeing."
+      "Layouts emphasize clarity and technical accuracy.",
+      "Drawings include multiple views for comprehensive documentation."
     ],
-    tags: ["Architecture", "Urban Design", "Wellness"],
-    year: 2025,
-    image: "/2.png",
-    folder: "urban-sanctuary",
-    images: [{ url: "/2.png", type: "main" }]
+    tags: ["Drafting", "Technical", "Documentation"],
+    year: 2024,
+    image: "/projects/2_technical_drawings/1.jpg",
+    folder: "2_technical_drawings",
+    images: [
+      { url: "/projects/2_technical_drawings/1.jpg", type: "main" },
+      { url: "/projects/2_technical_drawings/2.jpg", type: "side" },
+      { url: "/projects/2_technical_drawings/3.jpg", type: "side" },
+      { url: "/projects/2_technical_drawings/4.jpg", type: "side" },
+      { url: "/projects/2_technical_drawings/5.jpg", type: "side" },
+      { url: "/projects/2_technical_drawings/6.jpg", type: "side" },
+      { url: "/projects/2_technical_drawings/7.jpg", type: "side" },
+      { url: "/projects/2_technical_drawings/8.jpg", type: "side" },
+      { url: "/projects/2_technical_drawings/9.jpg", type: "side" },
+      { url: "/projects/2_technical_drawings/10.jpg", type: "side" }
+    ]
   },
   {
     id: 3,
-    title: "Material Studies",
-    category: "product design",
-    description: "An exploration of textures, materials, and tactile experiences in product design. This series focuses on the relationship between material properties and aesthetic expression.",
+    title: "3D Modelling",
+    category: "3d modelling",
+    description: "Explorations in 3D modelling focused on form development and material studies.",
     details: [
-      "Research into sustainable and innovative materials for contemporary design.",
-      "Emphasis on craftsmanship and attention to detail."
+      "Models refined through iterative geometry and lighting tests.",
+      "Renders highlight surface quality and spatial depth."
     ],
-    tags: ["Product Design", "Materials", "Craftsmanship"],
+    tags: ["3D", "Modelling", "Rendering"],
     year: 2024,
-    image: "/3.png",
-    folder: "material-studies",
-    images: [{ url: "/3.png", type: "main" }]
+    image: "/projects/3_3d_modelling/2.jpg",
+    folder: "3_3d_modelling",
+    images: [
+      { url: "/projects/3_3d_modelling/2.jpg", type: "main" },
+      { url: "/projects/3_3d_modelling/3.png", type: "side" },
+      { url: "/projects/3_3d_modelling/4.jpg", type: "side" },
+      { url: "/projects/3_3d_modelling/5.png", type: "side" },
+      { url: "/projects/3_3d_modelling/6.png", type: "side" },
+      { url: "/projects/3_3d_modelling/7.png", type: "side" }
+    ]
   },
   {
     id: 4,
-    title: "Novais",
-    category: "sculptural design",
-    description: "Inspired by natural forms and organic shapes, this project explores the intersection of art and functional design through sculptural elements.",
+    title: "Digital Mockups",
+    category: "digital mockups",
+    description: "Digital mockups exploring layout, branding, and product presentation.",
     details: [
-      "Each piece is designed to create a dialogue between space and form.",
-      "Focus on creating visual harmony through asymmetry and natural curves."
+      "Compositions balance typography, spacing, and visual hierarchy.",
+      "Mockups iterate across multiple formats and contexts."
     ],
-    tags: ["Sculpture", "Art", "Organic Design"],
+    tags: ["Mockups", "Layout", "Design"],
     year: 2024,
-    image: "/4.png",
-    folder: "novais",
+    image: "/projects/4_digital_mockups/1.jpg",
+    folder: "4_digital_mockups",
     images: [
-      { url: "/projects/novais/1.jpg", type: "main" },
-      { url: "/projects/novais/2.jpg", type: "side" },
-      { url: "/projects/novais/3.jpg", type: "side" },
-      { url: "/projects/novais/4.jpg", type: "side" },
-      { url: "/projects/novais/5.jpg", type: "side" }
+      { url: "/projects/4_digital_mockups/1.jpg", type: "main" },
+      { url: "/projects/4_digital_mockups/2.jpg", type: "side" },
+      { url: "/projects/4_digital_mockups/3.jpg", type: "side" },
+      { url: "/projects/4_digital_mockups/4.png", type: "side" },
+      { url: "/projects/4_digital_mockups/5.jpg", type: "side" }
     ]
   },
   {
     id: 5,
-    title: "Light & Shadow",
-    category: "photography",
-    description: "A photographic study exploring the interplay of light and shadow in architectural and product contexts. This series captures the ephemeral nature of natural light.",
+    title: "Interior Design Project",
+    category: "interior design",
+    description: "Interior design project focused on spatial planning and refined material choices.",
     details: [
-      "Shot entirely with natural lighting to capture authentic moments.",
-      "Focus on composition and the emotional impact of shadow play."
+      "Design balances functionality with warm, modern finishes.",
+      "Layouts prioritize flow, light, and comfort."
     ],
-    tags: ["Photography", "Lighting", "Visual Arts"],
+    tags: ["Interior", "Design", "Spatial"],
     year: 2024,
-    image: "/5.png",
-    folder: "light-shadow",
-    images: [{ url: "/5.png", type: "main" }]
-  },
-  {
-    id: 6,
-    title: "Artisan Collection",
-    category: "product photography",
-    description: "Product photography showcasing handcrafted items with emphasis on texture, detail, and the story behind each piece. A celebration of traditional craftsmanship.",
-    details: [
-      "Each photograph tells a story of skill and dedication.",
-      "Styling focuses on authenticity and natural presentation."
-    ],
-    tags: ["Photography", "Product Design", "Craftsmanship"],
-    year: 2024,
-    image: "/6.png",
-    folder: "artisan-collection",
-    images: [{ url: "/6.png", type: "main" }]
-  },
-  {
-    id: 7,
-    title: "Botanical Wellness",
-    category: "product photography",
-    description: "A serene collection celebrating natural wellness products. This series combines product photography with botanical elements to create a sense of tranquility and connection to nature.",
-    details: [
-      "Styling emphasizes the natural properties and origins of each product.",
-      "Color palette inspired by earth tones and natural materials."
-    ],
-    tags: ["Photography", "Wellness", "Botanical"],
-    year: 2024,
-    image: "/7.png",
-    folder: "botanical-wellness",
-    images: [{ url: "/7.png", type: "main" }]
-  },
-  {
-    id: 8,
-    title: "Textures & Tones",
-    category: "still life photography",
-    description: "An artistic exploration of texture and color in still life composition. This project focuses on creating visual narratives through carefully curated objects and materials.",
-    details: [
-      "Each composition is designed to evoke emotion and contemplation.",
-      "Focus on monochromatic and neutral color schemes."
-    ],
-    tags: ["Photography", "Still Life", "Composition"],
-    year: 2024,
-    image: "/8.png",
-    folder: "textures-tones",
-    images: [{ url: "/8.png", type: "main" }]
-  },
-  {
-    id: 9,
-    title: "Natural Elements",
-    category: "product styling",
-    description: "Product styling that brings together natural elements and contemporary design. This series showcases how organic materials can enhance product presentation.",
-    details: [
-      "Integration of plants, stones, and natural textiles in styling.",
-      "Focus on creating harmonious compositions that feel effortless."
-    ],
-    tags: ["Styling", "Photography", "Natural Design"],
-    year: 2023,
-    image: "/9.png",
-    folder: "natural-elements",
-    images: [{ url: "/9.png", type: "main" }]
-  },
-  {
-    id: 10,
-    title: "Serenity Series",
-    category: "lifestyle photography",
-    description: "A lifestyle photography series capturing moments of peace and mindfulness. This project explores the visual language of wellness and self-care.",
-    details: [
-      "Soft, diffused lighting creates an atmosphere of calm.",
-      "Composition emphasizes space, breath, and tranquility."
-    ],
-    tags: ["Photography", "Lifestyle", "Wellness"],
-    year: 2023,
-    image: "/10.png",
-    folder: "serenity-series",
-    images: [{ url: "/10.png", type: "main" }]
-  },
-  {
-    id: 11,
-    title: "Minimalist Moments",
-    category: "product photography",
-    description: "Clean, minimalist product photography that lets the subject speak for itself. This final piece in the collection embodies simplicity and refined aesthetic.",
-    details: [
-      "Stripped-back styling to highlight product form and quality.",
-      "Use of negative space to create visual impact."
-    ],
-    tags: ["Photography", "Minimalism", "Product Design"],
-    year: 2023,
-    image: "/11.png",
-    folder: "minimalist-moments",
-    images: [{ url: "/11.png", type: "main" }]
+    image: "/projects/5_interior_design_project/2.png",
+    folder: "5_interior_design_project",
+    images: [
+      { url: "/projects/5_interior_design_project/2.png", type: "main" },
+      { url: "/projects/5_interior_design_project/3.png", type: "side" },
+      { url: "/projects/5_interior_design_project/4.png", type: "side" },
+      { url: "/projects/5_interior_design_project/6.png", type: "side" }
+    ]
   }
 ];
