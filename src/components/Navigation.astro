@@ -13,6 +13,7 @@
 		<ul class="nav-menu" id="navMenu">
 			<li><a href="/">Home</a></li>
 			<li><a href="/#projects">Projects</a></li>
+			<li><a href="/#about">About</a></li>
 			<li><a href="/#contact">Contact</a></li>
 		</ul>
 	</div>
@@ -47,7 +48,7 @@
 
 <style>
 	.navbar {
-		background-color: white;
+		background-color: var(--color-light);
 		box-shadow: var(--shadow-sm);
 		position: sticky;
 		top: 0;
@@ -132,12 +133,20 @@
 			display: flex;
 		}
 
+		.nav-container {
+			padding: 1.25rem 1.5rem;
+		}
+
+		.nav-logo {
+			font-size: 1.15rem;
+		}
+
 		.nav-menu {
 			position: absolute;
 			top: 100%;
 			left: 0;
 			right: 0;
-			background: white;
+			background: var(--color-light);
 			flex-direction: column;
 			gap: 0;
 			padding: 0;

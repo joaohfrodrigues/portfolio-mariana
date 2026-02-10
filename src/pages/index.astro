@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
 import ProjectsContainer from '../components/ProjectsContainer.astro';
+import AboutSection from '../components/AboutSection.astro';
 import ContactSection from '../components/ContactSection.astro';
 import { portfolioData } from '../data/portfolio';
 import { portfolioProjects } from '../data/portfolioProjects';
@@ -9,11 +10,16 @@ import { portfolioProjects } from '../data/portfolioProjects';
 
 <Layout title="Mariana Nascimento" description="Creative designer showcasing design projects">
 	<Hero 
-		name={portfolioData.name}
 		title={portfolioData.title}
 	/>
 
 	<ProjectsContainer projects={portfolioProjects} />
+
+	<AboutSection
+		name={portfolioData.name}
+		title={portfolioData.title}
+		bio={portfolioData.bio}
+	/>
 
 	<ContactSection />
 </Layout>

@@ -233,4 +233,22 @@ const { project, index } = Astro.props;
 			max-width: 100%;
 		}
 	}
+
+	@media (max-width: 640px) {
+		.container {
+			padding: 0 1.5rem;
+		}
+
+		.project-content-wrapper {
+			gap: 2.5rem;
+		}
+
+		.project-title {
+			font-size: 1.75rem;
+		}
+
+		.project-description {
+			font-size: 1rem;
+		}
+	}
 </style>

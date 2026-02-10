@@ -45,9 +45,9 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     id: 2,
-    title: "Technical Drawings",
-    category: "technical drawings",
-    description: "Detailed technical drawings showcasing precision, scale, and construction logic.",
+    title: "Technical Drawing",
+    category: "technical drawing",
+    description: "Detailed technical drawing showcasing precision, scale, and construction logic.",
     details: [
       "Layouts emphasize clarity and technical accuracy.",
       "Drawings include multiple views for comprehensive documentation."

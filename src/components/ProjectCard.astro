@@ -165,9 +165,21 @@ const projectUrl = "/portfolio/" + String(id);
     font-size: 0.85rem;
     letter-spacing: 0.05em;
     margin: 0;
-  }  .year {
-    color: #999;
-    font-size: 0.9rem;
-    margin-top: auto;
+  }
+
+  @media (max-width: 640px) {
+    .project-image {
+      height: 220px;
+    }
+
+    .project-content {
+      padding: 1.5rem 1.25rem;
+    }
+
+    .card-footer {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
   }
 </style>
